@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyundai Aura Blog</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            color: white;
+            overflow-x: hidden;
+            background: black;
+        }
+
+        /* Background Canvas */
+
+        canvas{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -2;
+        }
+
+        /* Dark Overlay */
+
+        .overlay{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.55);
+            z-index: -1;
+        }
+
+        /* Content */
+
+        .container{
+            width: 80%;
+            margin: auto;
+            padding: 120px 0;
+        }
+
+        h1{
+            font-size: 65px;
+            margin-bottom: 50px;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        p{
+            font-size: 22px;
+            line-height: 2;
+            text-align: justify;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Background Animation -->
+    <canvas id="canvas"></canvas>
+
+    <!-- Dark Layer -->
+    <div class="overlay"></div>
+
+    <!-- Blog Content -->
+    <div class="container">
+
+        <h1>
+            The Hyundai Aura — A Perfect Blend of Comfort, Style, and Practicality
+        </h1>
+
+        <p>
+            The Hyundai Aura has quickly become one of the most practical and stylish compact sedans for modern city driving. Designed with a premium look, comfortable interiors, and efficient performance, the Aura is built for people who want a smooth daily driving experience without compromising on features.
+
+            <br><br>
+
+            Its elegant front grille, sleek projector headlamps, aerodynamic body lines, and refined design language give the car a modern road presence that feels much more premium than its segment.
+
+            <br><br>
+
+            Inside the cabin, the Hyundai Aura offers a spacious and thoughtfully designed interior that focuses on both driver and passenger comfort. The dashboard layout is clean and modern, while the infotainment system, steering-mounted controls, rear AC vents, and comfortable seating create a practical and user-friendly environment.
+
+            <br><br>
+
+            Performance is another strong aspect of the Aura. The engine is tuned for fuel efficiency while still delivering enough power for confident overtaking and comfortable highway driving.
+
+            <br><br>
+
+            Safety and technology have become important priorities in modern vehicles, and the Hyundai Aura includes several useful features that enhance confidence on the road.
+
+            <br><br>
+
+            The Aura also stands out because of its overall value proposition. It offers the comfort and elegance of a sedan while remaining compact enough for urban lifestyles.
+        </p>
+
+    </div>
+
+    <script>
+
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const frameImages = [
+            "First.png",
+            "Second.png",
+            "Third.png",
+            "Fourth.png",
+            "Fifth.png",
+            "Sixth.png",
+            "Seventh.png",
+            "Eighth.png"
+        ];
+
+        const images = [];
+
+        let currentFrame = 0;
+
+        // Load Images
+        frameImages.forEach((fileName) => {
+
+            const img = new Image();
+
+            img.src = `frames/${fileName}`;
+
+            images.push(img);
+        });
+
+        // Draw Image
+        function render(){
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.drawImage(
+                images[currentFrame],
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+        }
+
+        // First Image
+        images[0].onload = render;
+
+        // Scroll Animation
+        window.addEventListener("wheel", (event) => {
+
+            if(event.deltaY > 0){
+
+                currentFrame++;
+
+                if(currentFrame >= images.length){
+                    currentFrame = images.length - 1;
+                }
+
+            }else{
+
+                currentFrame--;
+
+                if(currentFrame < 0){
+                    currentFrame = 0;
+                }
+            }
+
+            render();
+        });
+
+    </script>
+
+</body>
+</html>
