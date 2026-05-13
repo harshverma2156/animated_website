@@ -12,6 +12,16 @@ canvas {
     height: 100vh;
 }
 
+.welcome-text{
+    color: #003b8e;
+    font-style: italic;
+}
+
+.content-section{
+    min-height: 100vh;
+    background-color: #f8f5f0; /* Off-white */
+    padding: 60px;
+}
 .scroll-space {
-    height: 1000px;
+    height: 500px;
 }
