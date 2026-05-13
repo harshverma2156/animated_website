@@ -5,7 +5,7 @@ canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 
 const frameImages = [
-    "First.png",
+    "Firstone.png",
     "Second.png",
     "Third.png",
     "Fourth.png",
